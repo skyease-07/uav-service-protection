@@ -43,8 +43,30 @@ elif mode == 'S2':
     compare(s, ['analysis/flights.py','analysis/metrics.py','analysis/summary.py'],
             [s/'results'/(n+'.csv') for n in ['gates','predictions','replay_summary','scenario_shares']])
     run(s, HERE / 'timing_check.py')
+elif mode == 'timing':
+    import gzip, json
+    s = root / 'S2'
+    def witnesses():
+        with gzip.open(s/'results/timing_issues.jsonl.gz', 'rt', encoding='utf8') as f:
+            return [json.loads(line) for line in f]
+    archived = witnesses()
+    compare(s, ['analysis/timing.py', 'analysis/timing_summary.py'],
+            [s/'results'/('timing'+n+'.csv') for n in ('','_batches','_summary','_contrasts')])
+    assert len(archived) == 1913 and archived == witnesses(), 'Timing witnesses differ'
+    print('Matched', len(archived), 'pair records')
+elif mode == 'estimates':
+    run(root, HERE / 'estimates.py', root)
 elif mode == 'S3':
-    run(root / mode, 'experiment/audit.py', 'results', 'checked')
+    import csv
+    s = root / mode
+    run(s, 'experiment/audit.py', 'results', 'checked')
+    for name in ('summary.csv','methods.csv','schedules.csv'):
+        def rows(folder):
+            with (s/folder/name).open(encoding='utf-8-sig', newline='') as f:
+                return list(csv.DictReader(f))
+        original = rows('evidence')
+        assert original == rows('checked'), name
+        print('Matched', name, len(original))
 elif mode == 'S4':
     s = root / mode
     compare(s, ['experiment/audit.py','experiment/analyze.py'],
@@ -75,5 +97,5 @@ elif mode in ('S5','solve'):
                 [d/(n+'.csv') for n in ('baseline','guard','variant_pairs','intervals')] +
                 [e/(n+'.csv') for n in ('threshold','replay_scene','variants','variant_guard')])
 else:
-    raise SystemExit('Use extract, S2, S3, S4, S5 or solve followed by a directory')
+    raise SystemExit('Use extract, S2, timing, S3, S4, S5, estimates or solve followed by a directory')
 print(mode, 'PASS')

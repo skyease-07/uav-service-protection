@@ -2,7 +2,7 @@
 
 Core research code for **Conditional Delay Recovery under Per-Flight Latest-Entry Commitments in UAV Route Networks: Construction Dependence and Service Trade-offs**.
 
-**Revision experiments (tag v1.1.0):** [Data, code and verification instructions for S2–S5](revision/README.md). The sections below describe the original experiments (v1.0.0). Only the two prespecified merge comparisons are confirmatory.
+**Revision experiments (tag v1.2.0):** [Data, code and verification instructions for S2–S5](revision/README.md), including all 6,400 timing replays for S2 Tables A4–A5 and checks of selected manuscript estimates. The sections below describe the original experiments (v1.0.0). Only the two prespecified merge comparisons are confirmatory.
 
 This repository accompanies the manuscript and contains the scheduling model, SPC construction, uniform/weighted safe reinsertion (UR/WSR), protected LNS baselines, construction-objective comparison, and separate service-protection rules. See [中文说明](README.zh-CN.md).
 

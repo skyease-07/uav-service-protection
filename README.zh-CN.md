@@ -2,7 +2,7 @@
 
 本仓库整理论文 **Conditional Delay Recovery under Per-Flight Latest-Entry Commitments in UAV Route Networks: Construction Dependence and Service Trade-offs** 所用的核心代码。
 
-**修订实验（标签 v1.1.0）**：[S2–S5 数据、代码和复算说明](revision/README.md)。下文介绍原实验（v1.0.0）。只有原合流实验中预先指定的两项比较属于确认性分析。
+**修订实验（标签 v1.2.0）**：[S2–S5 数据、代码和复算说明](revision/README.md)。新增 `timing` 命令重跑 S2 表 A4–A5 的 6,400 次回放，`estimates` 命令核对论文关键数值。下文介绍原实验（v1.0.0）。只有原合流实验中预先指定的两项比较属于确认性分析。
 
 包含三组：主实验（SPC、UR、WSR、WSR-S 与 LNS-I/M）、构造目标对照（综合评分/延误优先）、服务保护拆分（F/T/D/ALL）。51 个科研源码及配置文件保持原始字节，来源哈希见 `provenance/source_sha256.json`。新增 `scripts/` 提供不依赖本机旧档案的运行入口。
 
